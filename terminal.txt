@@ -1,10 +1,18 @@
-kubectl apply -f users-service.yaml
-service/users-service created
+kubectl apply -f auth-service.yaml -f auth-deployment.yaml
+service/auth-service created
+deployment.apps/auth-deployment created
+
+kubectl get services
+NAME            TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+auth-service    ClusterIP      10.105.155.64   <none>        80/TCP           29s
+kubernetes      ClusterIP      10.96.0.1       <none>        443/TCP          14d
+users-service   LoadBalancer   10.106.34.207   <pending>     8080:31538/TCP   16m
 
 kubectl apply -f users-deployment.yaml
 deployment.apps/users-deployment configured
 
 kubectl get pods
 NAME                                READY   STATUS        RESTARTS   AGE
-users-deployment-579f5b6d4c-xzctr   1/1     Terminating   0          31m
-users-deployment-6f49d77878-h5pzr   2/2     Running       0          7s
+auth-deployment-585f5b975d-svkwx    1/1     Running       0          2m2s
+users-deployment-5b46f6d6fc-dnjr9   1/1     Running       0          15s
+users-deployment-6f49d77878-h5pzr   2/2     Terminating   0          17m
