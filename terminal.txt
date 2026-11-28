@@ -1,9 +1,10 @@
-kubectl apply -f user-service.yaml
+kubectl apply -f users-service.yaml
 service/users-service created
 
-minikube service users-service
-┌───────────┬───────────────┬─────────────┬───────────────────────────┐
-│ NAMESPACE │     NAME      │ TARGET PORT │            URL            │
-├───────────┼───────────────┼─────────────┼───────────────────────────┤
-│ default   │ users-service │ 8080        │ http://192.168.49.2:31250 │
-└───────────┴───────────────┴─────────────┴───────────────────────────┘
+kubectl apply -f users-deployment.yaml
+deployment.apps/users-deployment configured
+
+kubectl get pods
+NAME                                READY   STATUS        RESTARTS   AGE
+users-deployment-579f5b6d4c-xzctr   1/1     Terminating   0          31m
+users-deployment-6f49d77878-h5pzr   2/2     Running       0          7s
