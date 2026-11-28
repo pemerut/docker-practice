@@ -1,16 +1,9 @@
-kubectl apply -f enviroment.yaml
-configmap/data-map created
+kubectl apply -f user-service.yaml
+service/users-service created
 
-kubectl get configmap
-NAME               DATA   AGE
-data-map           1      26s
-
-kubectl apply -f deployment.yaml
-deployment.apps/story-deployment configured
-
-kubectl get pods
-NAME                                READY   STATUS        RESTARTS   AGE
-story-deployment-5d6cbc5bf9-77w8p   1/1     Running       0          7s
-story-deployment-5d6cbc5bf9-lwwbc   1/1     Running       0          8s
-story-deployment-b985cf445-f64rd    1/1     Terminating   0          7m30s
-story-deployment-b985cf445-swg98    1/1     Terminating   0          9m3s
+minikube service users-service
+┌───────────┬───────────────┬─────────────┬───────────────────────────┐
+│ NAMESPACE │     NAME      │ TARGET PORT │            URL            │
+├───────────┼───────────────┼─────────────┼───────────────────────────┤
+│ default   │ users-service │ 8080        │ http://192.168.49.2:31250 │
+└───────────┴───────────────┴─────────────┴───────────────────────────┘
