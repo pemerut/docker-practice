@@ -37,3 +37,34 @@ storage-provisioner                1/1     Running   12 (42m ago)   14d
 kubectl describe pod kube-controller-manager-minikube -n kube-system
 Name:                 kube-controller-manager-minikube
 Namespace:            kube-system
+
+kubectl get namespaces
+NAME                   STATUS   AGE
+default                Active   14d
+kube-node-lease        Active   14d
+kube-public            Active   14d
+kube-system            Active   14d
+kubernetes-dashboard   Active   14d
+
+kubectl get pods -n kube-system
+NAME                               READY   STATUS    RESTARTS       AGE
+coredns-559f6c778d-s47l6           1/1     Running   6 (51m ago)    14d
+etcd-minikube                      1/1     Running   6 (51m ago)    14d
+kindnet-x66kf                      1/1     Running   6 (51m ago)    14d
+kube-apiserver-minikube            1/1     Running   6 (51m ago)    14d
+kube-controller-manager-minikube   1/1     Running   6 (51m ago)    14d
+kube-proxy-hzm4p                   1/1     Running   6 (51m ago)    14d
+kube-scheduler-minikube            1/1     Running   6 (51m ago)    14d
+storage-provisioner                1/1     Running   12 (51m ago)   14d
+
+kubectl describe pod kube-scheduler-minikube -n kube-system
+
+Command:
+      kube-scheduler
+      --authentication-kubeconfig=/etc/kubernetes/scheduler.conf
+      --authorization-kubeconfig=/etc/kubernetes/scheduler.conf
+      --bind-address=127.0.0.1
+      --kubeconfig=/etc/kubernetes/scheduler.conf
+      --leader-elect=false
+
+ps -aux | grep kube-sched
