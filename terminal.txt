@@ -20,3 +20,20 @@ storage-provisioner                1/1     Running   12 (28m ago)   14d
 kubectl exec kube-apiserver -n kube-system -- cat /etc/kubernetes/manifests/kube-apiserver.yaml
 
 kubectl exec kube-apiserver-minikube -n kube-system -- top /etc/kubernetes/manifests/kube-apiserver.yaml
+
+kubectl describe pod kube-apiserver-minikube -n kube-system
+
+kubectl get pods -n kube-system
+NAME                               READY   STATUS    RESTARTS       AGE
+coredns-559f6c778d-s47l6           1/1     Running   6 (42m ago)    14d
+etcd-minikube                      1/1     Running   6 (42m ago)    14d
+kindnet-x66kf                      1/1     Running   6 (42m ago)    14d
+kube-apiserver-minikube            1/1     Running   6 (42m ago)    14d
+kube-controller-manager-minikube   1/1     Running   6 (42m ago)    14d
+kube-proxy-hzm4p                   1/1     Running   6 (42m ago)    14d
+kube-scheduler-minikube            1/1     Running   6 (42m ago)    14d
+storage-provisioner                1/1     Running   12 (42m ago)   14d
+
+kubectl describe pod kube-controller-manager-minikube -n kube-system
+Name:                 kube-controller-manager-minikube
+Namespace:            kube-system
