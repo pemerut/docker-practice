@@ -68,3 +68,12 @@ Command:
       --leader-elect=false
 
 ps -aux | grep kube-sched
+
+Why kube-proxy exists and what it does
+Ensures traffic sent to a Service IP on any node is forwarded to one of the backend Pods.
+Watches the Kubernetes API for Service and Endpoint (or EndpointSlice) changes.
+Converts Service definitions into node-local networking rules and implements them using the selected datapath (iptables, IPVS, eBPF, or the legacy userspace proxy).
+
+How kube-proxy is deployed There are two common deployment patterns for kube-proxy:
+Manual install: system administrators install the kube-proxy binary and run it as a system service.
+DaemonSet (typical for kubeadm): kube-proxy runs as a Pod on every node, managed by a DaemonSet in the kube-system namespace.
