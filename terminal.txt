@@ -77,3 +77,51 @@ Converts Service definitions into node-local networking rules and implements the
 How kube-proxy is deployed There are two common deployment patterns for kube-proxy:
 Manual install: system administrators install the kube-proxy binary and run it as a system service.
 DaemonSet (typical for kubeadm): kube-proxy runs as a Pod on every node, managed by a DaemonSet in the kube-system namespace.
+
+
+kubectl get pods
+NAME                                READY   STATUS    RESTARTS        AGE
+auth-deployment-585f5b975d-svkwx    1/1     Running   2 (2m14s ago)   3d21h
+tasks-deployment-5c48647bfd-hk4mt   1/1     Running   2 (2m14s ago)   3d21h
+users-deployment-58484cc66d-z7cpp   1/1     Running   2 (2m14s ago)   3d21h
+
+kubectl get deployments
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+auth-deployment    1/1     1            1           3d21h
+tasks-deployment   1/1     1            1           3d21h
+users-deployment   1/1     1            1           3d22h
+
+kubectl delete deployments auth-deployment tasks-deployments users-deployments
+deployment.apps "auth-deployment" deleted from default namespace
+deployment.apps "tasks-deployment" deleted from default namespace
+deployment.apps "users-deployment" deleted from default namespace
+
+kubectl delete services tasks-service auth-service users-service 
+service "tasks-service" deleted from default namespace
+service "auth-service" deleted from default namespace
+service "users-service" deleted from default namespace
+
+kubectl delete configMap data-map
+configmap "data-map" deleted from default namespace
+
+
+kubectl run nginx --image nginx
+pod/nginx created
+
+kubectl get pods
+NAME    READY   STATUS              RESTARTS   AGE
+nginx   0/1     ContainerCreating   0          14s
+
+kubectl get pods
+NAME    READY   STATUS    RESTARTS   AGE
+nginx   1/1     Running   0          3m46s
+
+kubectl delete pod nginx
+pod "nginx" deleted from default namespace
+
+kubectl create -f pod.yaml
+pod/myapp-pod created
+
+kubectl get pods
+NAME        READY   STATUS    RESTARTS   AGE
+myapp-pod   1/1     Running   0          5s
